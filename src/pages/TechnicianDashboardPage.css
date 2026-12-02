@@ -1,0 +1,437 @@
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+}
+
+.technician-page.MuiBox-root {
+  overflow-x: hidden;
+  background: #f5f4ef;
+  color: #182620;
+  font-family: 'Manrope', Arial, sans-serif;
+}
+
+.technician-page .MuiTypography-root,
+.technician-page .MuiButton-root,
+.technician-page .MuiInputBase-root,
+.technician-page .MuiTableCell-root,
+.technician-page .MuiMenuItem-root,
+.technician-page .MuiTab-root {
+  font-family: 'Manrope', Arial, sans-serif;
+}
+
+.technician-page .MuiTypography-colorTextPrimary {
+  color: #182620;
+}
+
+.technician-page .MuiTypography-colorTextSecondary {
+  color: #64716a;
+}
+
+.technician-page .MuiAppBar-root {
+  z-index: 5;
+  background: #fff;
+  color: #182620;
+  border-bottom: 1px solid #dce3dd;
+}
+
+.technician-page .MuiToolbar-root {
+  min-height: 64px;
+  padding-right: 32px;
+  padding-left: 32px;
+}
+
+.technician-page .MuiToolbar-root .MuiTypography-h6 {
+  color: #182620;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.technician-page .MuiToolbar-root .MuiTypography-caption {
+  color: #64716a;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: 12px;
+}
+
+.technician-page .MuiToolbar-root .MuiAvatar-root {
+  background: #28604d;
+  color: #fff;
+}
+
+.technician-page .MuiContainer-root {
+  width: 100%;
+  max-width: 1680px;
+  padding-right: 32px;
+  padding-left: 32px;
+}
+
+.technician-page .technician-page-title {
+  margin-bottom: 4px;
+  color: #182620;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.technician-page .technician-page-description {
+  color: #64716a;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.technician-page .MuiCard-root {
+  min-width: 0;
+  border: 1px solid #dce3dd;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.technician-page .MuiCard-root:focus-visible {
+  outline: 2px solid #28604d;
+  outline-offset: 2px;
+}
+
+.technician-page .MuiCardContent-root {
+  text-align: left;
+}
+
+.technician-page .MuiCard-root .MuiTypography-caption {
+  color: #64716a;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.technician-page .MuiCard-root .MuiTypography-h4 {
+  color: #182620;
+  font-size: 36px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.technician-page .technician-filter-bar {
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid #dce3dd;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.technician-page .technician-filter-bar .MuiTabs-root {
+  min-height: 44px;
+}
+
+.technician-page .technician-filter-bar .MuiTab-root {
+  min-width: 112px;
+  min-height: 44px;
+  padding: 8px 14px 10px;
+  color: #64716a;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.technician-page .technician-filter-bar .MuiTab-root.Mui-selected {
+  color: #28604d;
+}
+
+.technician-page .technician-filter-bar .MuiTabs-indicator {
+  height: 2px;
+  background: #28604d;
+}
+
+.technician-page .technician-filter-bar .MuiTabs-scrollButtons {
+  color: #64716a;
+}
+
+.technician-page #tech-ticket-search.MuiFormControl-root {
+  min-width: min(340px, 100%);
+}
+
+.technician-page .MuiOutlinedInput-root {
+  min-height: 42px;
+  border-radius: 7px;
+  background: #fff;
+  color: #182620;
+  font-size: 14px;
+}
+
+.technician-page .MuiOutlinedInput-notchedOutline {
+  border-color: #dce3dd;
+}
+
+.technician-page .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #91b5a3;
+}
+
+.technician-page .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-width: 1px;
+  border-color: #28604d;
+}
+
+.technician-page .MuiOutlinedInput-root.Mui-focused {
+  box-shadow: 0 0 0 3px rgba(40, 96, 77, 0.12);
+}
+
+.technician-page .MuiInputLabel-root.Mui-focused {
+  color: #28604d;
+}
+
+.technician-page .MuiButton-root.MuiButton-containedPrimary {
+  background: #28604d;
+  box-shadow: none;
+}
+
+.technician-page .MuiButton-root.MuiButton-containedPrimary:hover {
+  background: #1f4d3d;
+  box-shadow: none;
+}
+
+.technician-page .MuiButton-root.MuiButton-outlinedPrimary {
+  border-color: #91b5a3;
+  color: #28604d;
+}
+
+.technician-page .MuiButton-root.MuiButton-textPrimary {
+  color: #28604d;
+}
+
+.technician-account-menu .MuiPaper-root,
+.technician-account-dialog .MuiPaper-root,
+.technician-notifications .MuiPaper-root {
+  border: 1px solid #dce3dd;
+  border-radius: 8px;
+  font-family: 'Manrope', Arial, sans-serif;
+}
+
+.technician-account-menu .MuiTypography-root,
+.technician-account-menu .MuiMenuItem-root,
+.technician-account-dialog .MuiTypography-root,
+.technician-account-dialog .MuiButton-root,
+.technician-notifications .MuiTypography-root,
+.technician-notifications .MuiButton-root {
+  font-family: 'Manrope', Arial, sans-serif;
+}
+
+.technician-account-dialog .MuiButton-root.MuiButton-containedPrimary {
+  background: #28604d;
+  box-shadow: none;
+}
+
+.technician-account-dialog .MuiButton-root.MuiButton-containedPrimary:hover {
+  background: #1f4d3d;
+  box-shadow: none;
+}
+
+.technician-page .technician-ticket-table {
+  border: 1px solid #dce3dd;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.technician-page .technician-ticket-table .MuiTable-root {
+  min-width: 1040px;
+}
+
+.technician-page .technician-ticket-table .MuiTableHead-root {
+  background: #e8efea;
+}
+
+.technician-page .technician-ticket-table .MuiTableHead-root .MuiTableCell-root {
+  color: #182620;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.technician-page .technician-ticket-table .MuiTableCell-root {
+  padding: 12px 14px;
+  border-bottom-color: #e5e9e6;
+  color: #64716a;
+  font-size: 13px;
+}
+
+.technician-page .technician-ticket-table .MuiTableBody-root .MuiTableRow-root:hover {
+  background: #f7f9f7;
+}
+
+.technician-page .technician-ticket-table .MuiTableBody-root .MuiTableCell-root:first-of-type {
+  color: #28604d;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.technician-page .technician-ticket-table .MuiTableBody-root .MuiTableCell-root:nth-of-type(8) {
+  white-space: nowrap;
+}
+
+.technician-page .MuiTablePagination-root,
+.technician-page .MuiTablePagination-selectLabel,
+.technician-page .MuiTablePagination-displayedRows {
+  color: #64716a;
+  font-size: 12px;
+}
+
+.technician-page .urgent-tickets-panel {
+  max-height: 70vh;
+  padding: 18px;
+  border: 1px solid #dce3dd;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.technician-page .urgent-tickets-panel > .MuiBox-root:first-of-type {
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom-color: #dce3dd;
+}
+
+.technician-page .urgent-tickets-panel > .MuiBox-root:first-of-type .MuiTypography-h6 {
+  color: #182620;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.technician-page .urgent-tickets-panel > .MuiBox-root:nth-of-type(2) {
+  gap: 0;
+}
+
+.technician-page .urgent-tickets-panel .urgent-ticket-item {
+  flex: 0 0 auto;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid #e5e9e6;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+  color: #182620;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.technician-page .urgent-tickets-panel .urgent-ticket-item:last-child {
+  border-bottom: 0;
+}
+
+.technician-page .urgent-tickets-panel .urgent-ticket-item:hover {
+  border-bottom-color: #e5e9e6;
+  background: #f7f9f7;
+  box-shadow: none;
+}
+
+.technician-page .urgent-tickets-panel .urgent-ticket-item:focus-visible {
+  outline: 2px solid #28604d;
+  outline-offset: 2px;
+}
+
+.technician-page .urgent-ticket-item .MuiTypography-caption {
+  font-size: 12px;
+}
+
+.technician-page .urgent-ticket-item > .MuiBox-root:first-of-type .MuiTypography-caption:first-of-type {
+  color: #28604d;
+}
+
+.technician-page .MuiChip-root[data-priority='Critical'] {
+  background: #fde8e7;
+  color: #a4262c;
+}
+
+.technician-page .MuiChip-root[data-priority='High'] {
+  background: #fff0e2;
+  color: #9a4b16;
+}
+
+.technician-page .MuiChip-root[data-priority='Needs triage'] {
+  background: #f1eaf7;
+  color: #69418b;
+}
+
+.technician-page .MuiChip-root[data-status='Pending Review'] {
+  background: #fff4d6;
+  color: #805b10;
+}
+
+.technician-page .MuiChip-root[data-status='Resolved'] {
+  background: #e4f1e8;
+  color: #28604d;
+}
+
+.technician-page .MuiChip-root[data-priority],
+.technician-page .MuiChip-root[data-status] {
+  height: 24px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.technician-page .MuiChip-root[data-priority] .MuiChip-label,
+.technician-page .MuiChip-root[data-status] .MuiChip-label {
+  padding-right: 8px;
+  padding-left: 8px;
+}
+
+@media (max-width: 1199px) {
+  .technician-page .MuiContainer-root {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .technician-page .MuiToolbar-root {
+    min-height: 60px;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .technician-page .MuiContainer-root {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .technician-page .technician-page-title {
+    font-size: 24px;
+  }
+
+  .technician-page .technician-filter-bar {
+    padding: 12px;
+  }
+
+  .technician-page .technician-filter-bar .MuiTab-root {
+    min-width: max-content;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .technician-page #tech-ticket-search.MuiFormControl-root {
+    min-width: 100%;
+  }
+
+  .technician-page .urgent-tickets-panel {
+    max-height: 440px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .technician-page *,
+  .technician-page *::before,
+  .technician-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

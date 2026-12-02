@@ -1,0 +1,19 @@
+node_modules/
+.env
+uploads/
+logs/
+
+# Local ticket report exports contain ticket and employee data
+/c.csv
+/closed.csv
+/e.csv
+/notset.csv
+/r.csv
+/range.csv
+/t.csv
+/tickets.csv
+
+# Local proof artifact and optional credential-bearing maintenance scripts
+/proof.png
+/seedTechnician.js
+/updatePassword.js

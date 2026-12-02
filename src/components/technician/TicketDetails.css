@@ -1,0 +1,512 @@
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+}
+
+.helpdesk-ticket-drawer-paper {
+  border-left: 1px solid #dce3dd;
+  background: #fff;
+  color: #182620;
+  font-family: 'Manrope', Arial, sans-serif;
+}
+
+.helpdesk-ticket-drawer-paper .MuiTypography-root,
+.helpdesk-ticket-drawer-paper .MuiButton-root,
+.helpdesk-ticket-drawer-paper .MuiInputBase-root,
+.helpdesk-ticket-drawer-paper .MuiMenuItem-root,
+.helpdesk-notifications-panel .MuiTypography-root,
+.helpdesk-notifications-panel .MuiButton-root {
+  font-family: 'Manrope', Arial, sans-serif;
+}
+
+.helpdesk-ticket-drawer-paper .MuiTypography-colorTextPrimary {
+  color: #182620;
+}
+
+.helpdesk-ticket-drawer-paper .MuiTypography-colorTextSecondary {
+  color: #64716a;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-drawer-header {
+  min-height: 82px;
+  align-items: center;
+  border-bottom: 1px solid #dce3dd;
+  background: #fff;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-drawer-id {
+  color: #28604d;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-drawer-header .MuiTypography-caption {
+  color: #64716a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-drawer-header .MuiButton-root {
+  color: #64716a;
+  border-radius: 6px;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-drawer-header .MuiButton-root:hover {
+  background: #f1f6f2;
+  color: #28604d;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-drawer-content {
+  padding: 20px 24px;
+  background: #f5f4ef;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-readonly-banner {
+  border: 1px solid #cddde8;
+  border-radius: 6px;
+  background: #edf4f8;
+  color: #36576b;
+  font-size: 13px;
+  padding: 12px;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-closed-banner {
+  border: 1px solid #cddde8;
+  border-radius: 6px;
+  background: #edf4f8;
+  color: #36576b;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-requester-panel {
+  padding: 16px;
+  border: 1px solid #dce3dd;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-section-heading {
+  margin-bottom: 12px;
+  color: #182620;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-requester-panel .MuiGrid-item {
+  min-width: 0;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-requester-panel .MuiTypography-caption {
+  color: #64716a;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-requester-panel .MuiTypography-body2 {
+  color: #182620;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-controls-panel {
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #dce3dd;
+  border-radius: 8px;
+  background: #f5f8f6;
+  box-shadow: none;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-controls-heading {
+  margin: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid #dce3dd;
+  background: #e8efea;
+  color: #182620;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-controls-fields {
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-controls-fields > .MuiBox-root {
+  min-width: 0;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-controls-fields .MuiInputBase-root {
+  min-height: 42px;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-controls-fields .MuiOutlinedInput-notchedOutline {
+  border-color: #dce3dd;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-controls-fields .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #91b5a3;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-controls-fields .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-width: 1px;
+  border-color: #28604d;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-controls-fields .MuiOutlinedInput-root.Mui-focused {
+  box-shadow: 0 0 0 3px rgba(40, 96, 77, 0.12);
+}
+
+.helpdesk-ticket-drawer-paper .ticket-controls-fields .MuiInputLabel-root.Mui-focused {
+  color: #28604d;
+}
+
+.helpdesk-ticket-drawer-paper .MuiButton-root.MuiButton-containedPrimary {
+  min-height: 42px;
+  border-radius: 6px;
+  background: #28604d;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.helpdesk-ticket-drawer-paper .MuiButton-root.MuiButton-containedPrimary:hover {
+  background: #1f4d3d;
+  box-shadow: none;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-controls-fields .MuiTypography-caption {
+  color: #64716a;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-control-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #64716a;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: none;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-issue-title {
+  color: #182620;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-description-panel,
+.helpdesk-ticket-drawer-paper .ticket-attachments-section .MuiPaper-root,
+.helpdesk-ticket-drawer-paper .ticket-proof-section .MuiPaper-root {
+  border: 1px solid #dce3dd;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-description-panel {
+  padding: 16px;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-section-label,
+.helpdesk-ticket-drawer-paper .ticket-public-heading {
+  color: #182620;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-description-panel .MuiTypography-body2 {
+  color: #34443c;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-attachments-section .MuiPaper-root,
+.helpdesk-ticket-drawer-paper .ticket-proof-section .MuiPaper-root {
+  padding: 12px;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-attachments-section .MuiPaper-root + .MuiPaper-root,
+.helpdesk-ticket-drawer-paper .ticket-proof-section .MuiPaper-root + .MuiPaper-root {
+  margin-top: 8px;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-internal-notes {
+  padding: 16px;
+  border: 1px solid #e8d5a6;
+  border-radius: 8px;
+  background: #fff8e8;
+  color: #715d37;
+  box-shadow: none;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-internal-notes > .MuiTypography-subtitle2 {
+  color: #805b10;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-internal-notes > .MuiTypography-caption,
+.helpdesk-ticket-drawer-paper .ticket-internal-notes > .MuiTypography-body2 {
+  color: #715d37;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-internal-notes .MuiPaper-root {
+  border: 1px solid #e8d5a6;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-public-heading {
+  display: block;
+  margin: 0 0 12px;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-public-message {
+  padding: 16px;
+  border: 1px solid #dce3dd;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-public-message.is-staff {
+  background: #f5f8f6;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-public-message .MuiAvatar-root {
+  background: #28604d;
+  color: #fff;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-public-message .MuiTypography-body2 {
+  color: #34443c;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-reply-footer {
+  padding: 16px 24px;
+  border-top: 1px solid #dce3dd;
+  background: #fff;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-reply-footer .MuiOutlinedInput-root {
+  border-radius: 7px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-reply-footer .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #28604d;
+}
+
+.helpdesk-ticket-drawer-paper .ticket-reply-footer .MuiOutlinedInput-root.Mui-focused {
+  box-shadow: 0 0 0 3px rgba(40, 96, 77, 0.12);
+}
+
+.helpdesk-ticket-drawer-paper .MuiChip-root[data-priority='Critical'] {
+  background: #fde8e7;
+  color: #a4262c;
+}
+
+.helpdesk-ticket-drawer-paper .MuiChip-root[data-priority='High'] {
+  background: #fff0e2;
+  color: #9a4b16;
+}
+
+.helpdesk-ticket-drawer-paper .MuiChip-root[data-priority='Needs triage'] {
+  background: #f1eaf7;
+  color: #69418b;
+}
+
+.helpdesk-ticket-drawer-paper .MuiChip-root[data-status='Pending Review'] {
+  background: #fff4d6;
+  color: #805b10;
+}
+
+.helpdesk-ticket-drawer-paper .MuiChip-root[data-status='Resolved'] {
+  background: #e4f1e8;
+  color: #28604d;
+}
+
+.helpdesk-ticket-drawer-paper .MuiChip-root[data-priority],
+.helpdesk-ticket-drawer-paper .MuiChip-root[data-status] {
+  height: 23px;
+  border-radius: 4px;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.helpdesk-ticket-drawer-paper .MuiChip-root[data-priority] .MuiChip-label,
+.helpdesk-ticket-drawer-paper .MuiChip-root[data-status] .MuiChip-label {
+  padding-right: 8px;
+  padding-left: 8px;
+}
+
+.helpdesk-notifications-panel .MuiPopover-paper.MuiPaper-root {
+  overflow: hidden;
+  border: 1px solid #dce3dd;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(20, 46, 40, 0.12);
+  color: #182620;
+}
+
+.helpdesk-notifications-panel .notification-panel-header {
+  min-height: 60px;
+  padding: 14px 16px;
+  background: #fff;
+}
+
+.helpdesk-notifications-panel .notification-panel-header .MuiTypography-root {
+  color: #182620;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.helpdesk-notifications-panel .notification-panel-header .MuiButton-root {
+  color: #28604d;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.helpdesk-notifications-panel .notification-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.helpdesk-notifications-panel .notification-list-item {
+  min-width: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e9e6;
+  background: #fff;
+  transition: background-color 160ms ease;
+}
+
+.helpdesk-notifications-panel .notification-list-item.is-unread {
+  background: #f1f6f2;
+}
+
+.helpdesk-notifications-panel .notification-list-item:hover {
+  background: #f1f6f2;
+}
+
+.helpdesk-notifications-panel .notification-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.helpdesk-notifications-panel .notification-ticket-group {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.helpdesk-notifications-panel .notification-unread-indicator {
+  display: block;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #28604d;
+  visibility: hidden;
+}
+
+.helpdesk-notifications-panel .notification-list-item.is-unread .notification-unread-indicator {
+  visibility: visible;
+}
+
+.helpdesk-notifications-panel .notification-ticket-id {
+  min-width: 0;
+  flex: 0 1 auto;
+  color: #28604d;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.helpdesk-notifications-panel .notification-timestamp {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: #64716a;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.helpdesk-notifications-panel .notification-message {
+  color: #34443c;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  padding-left: 14px;
+}
+
+.helpdesk-notifications-panel .notification-list-item.is-unread .notification-message {
+  color: #182620;
+  font-weight: 600;
+}
+
+.helpdesk-notifications-panel .MuiDivider-root {
+  border-color: #e5e9e6;
+}
+
+@media (max-width: 520px) {
+  .helpdesk-ticket-drawer-paper .ticket-drawer-content {
+    padding: 16px;
+  }
+
+  .helpdesk-ticket-drawer-paper .ticket-requester-panel .MuiGrid-item {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+
+  .helpdesk-ticket-drawer-paper .ticket-controls-fields > .MuiBox-root {
+    flex-basis: 100%;
+  }
+
+  .helpdesk-ticket-drawer-paper .ticket-reply-footer {
+    padding: 12px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpdesk-ticket-drawer-paper *,
+  .helpdesk-notifications-panel * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

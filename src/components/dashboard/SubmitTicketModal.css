@@ -1,0 +1,294 @@
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+}
+
+.submit-ticket-modal {
+  font-family: 'Manrope', Arial, sans-serif;
+}
+
+.submit-ticket-modal .MuiDialog-paper {
+  border: 1px solid #e5e9e6;
+  border-radius: 10px;
+  box-shadow: 0 12px 36px rgba(20, 46, 40, 0.12);
+  font-family: 'Manrope', Arial, sans-serif;
+}
+
+.submit-ticket-modal .MuiDialogTitle-root {
+  align-items: flex-start;
+  border-bottom: 1px solid #e5e9e6;
+  gap: 16px;
+  padding: 20px 24px 18px;
+}
+
+.submit-ticket-modal .MuiDialogTitle-root > div {
+  min-width: 0;
+}
+
+.submit-ticket-modal .MuiDialogTitle-root .MuiTypography-h6 {
+  color: #182620;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.submit-ticket-modal .MuiDialogTitle-root .MuiTypography-body2 {
+  color: #64716a;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.submit-ticket-modal .MuiDialogTitle-root .MuiButton-root {
+  flex: 0 0 auto;
+  color: #64716a;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: 13px;
+}
+
+.submit-ticket-modal .MuiDialogContent-root {
+  padding: 20px 24px 24px;
+  border-bottom: 0;
+  font-family: 'Manrope', Arial, sans-serif;
+}
+
+.submit-ticket-modal .submit-ticket-form,
+.submit-ticket-modal .submit-ticket-form .MuiTypography-root,
+.submit-ticket-modal .submit-ticket-form .MuiInputBase-root,
+.submit-ticket-modal .submit-ticket-form .MuiButton-root,
+.submit-ticket-modal .submit-ticket-form .MuiMenuItem-root {
+  font-family: 'Manrope', Arial, sans-serif;
+}
+
+.submit-ticket-modal .ticket-form-field {
+  min-width: 0;
+}
+
+.submit-ticket-modal .ticket-form-label {
+  display: block;
+  margin: 0 0 8px;
+  color: #182620;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.submit-ticket-modal .ticket-form-label span {
+  color: #a4262c;
+}
+
+.submit-ticket-modal .ticket-form-field .MuiFormControl-root {
+  display: block;
+}
+
+.submit-ticket-modal .ticket-form-field .MuiOutlinedInput-root {
+  min-height: 46px;
+  border-radius: 7px;
+  background: #fff;
+  color: #182620;
+  font-size: 14px;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.submit-ticket-modal .ticket-form-field .MuiOutlinedInput-notchedOutline {
+  border-color: #dce3dd;
+  border-width: 1px;
+}
+
+.submit-ticket-modal .ticket-form-field .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #9eaaa2;
+}
+
+.submit-ticket-modal .ticket-form-field .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #28604d;
+  border-width: 2px;
+}
+
+.submit-ticket-modal .ticket-form-field .MuiOutlinedInput-root.Mui-focused {
+  background: #fff;
+}
+
+.submit-ticket-modal .ticket-description-field .MuiOutlinedInput-root {
+  box-sizing: border-box;
+  height: auto;
+  min-height: 120px;
+  max-height: 240px;
+  padding: 0;
+  flex: 0 0 auto;
+}
+
+.submit-ticket-modal .ticket-form-field .MuiOutlinedInput-input {
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.submit-ticket-modal .ticket-form-field .MuiSelect-select {
+  min-height: 0;
+}
+
+.submit-ticket-modal .ticket-select-placeholder,
+.submit-ticket-modal .ticket-form-field input::placeholder,
+.submit-ticket-modal .ticket-form-field textarea::placeholder {
+  color: #849088;
+  opacity: 1;
+}
+
+.submit-ticket-modal .ticket-description-field #ticket-description.MuiInputBase-input {
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  height: auto;
+  min-height: 120px;
+  max-height: 240px;
+  padding: 12px;
+  resize: vertical !important;
+  overflow-y: auto !important;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.submit-ticket-modal .ticket-description-field #ticket-description:focus-visible {
+  outline: none;
+}
+
+.submit-ticket-modal .ticket-form-field .MuiFormHelperText-root {
+  margin: 5px 0 0;
+  color: #64716a;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.submit-ticket-modal .ticket-form-field .MuiFormHelperText-root.Mui-error {
+  color: #a4262c;
+}
+
+.ticket-category-menu.MuiPaper-root {
+  border: 1px solid #dce3dd;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(20, 46, 40, 0.12);
+  font-family: 'Manrope', Arial, sans-serif;
+}
+
+.ticket-category-menu .MuiMenuItem-root {
+  min-height: 40px;
+  padding: 10px 12px;
+  color: #182620;
+  font-size: 14px;
+}
+
+.ticket-category-menu .MuiMenuItem-root:hover,
+.ticket-category-menu .MuiMenuItem-root.Mui-selected,
+.ticket-category-menu .MuiMenuItem-root.Mui-selected:hover {
+  background: #f1f6f2;
+  color: #28604d;
+}
+
+.submit-ticket-modal .ticket-attachments-title {
+  margin-bottom: 4px;
+  color: #182620;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.submit-ticket-modal .ticket-attachments-hint {
+  display: block;
+  margin-bottom: 12px;
+  color: #64716a;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.submit-ticket-modal .ticket-file-name {
+  overflow-wrap: anywhere;
+  color: #182620;
+  line-height: 1.45;
+}
+
+.submit-ticket-modal .submit-ticket-form > .MuiStack-root > .MuiBox-root:last-child .MuiButton-outlined {
+  min-height: 40px;
+  border: 1px solid #28604d;
+  border-radius: 6px;
+  background: #fff;
+  color: #28604d;
+  font-weight: 600;
+}
+
+.submit-ticket-modal .submit-ticket-form > .MuiStack-root > .MuiBox-root:last-child .MuiButton-outlined:hover {
+  border-color: #28604d;
+  background: #f1f6f2;
+}
+
+.submit-ticket-modal .MuiDialogActions-root {
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid #e5e9e6;
+  padding: 16px 24px 20px;
+}
+
+.submit-ticket-modal .MuiDialogActions-root .MuiButton-root {
+  min-height: 42px;
+  border-radius: 7px;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.submit-ticket-modal .MuiDialogActions-root .ticket-modal-cancel {
+  border: 1px solid #dce3dd;
+  background: #fff;
+  color: #182620;
+}
+
+.submit-ticket-modal .MuiDialogActions-root .ticket-modal-cancel:hover {
+  border-color: #c8d2ca;
+  background: #f5f4ef;
+}
+
+.submit-ticket-modal .MuiDialogActions-root .ticket-modal-submit {
+  padding-right: 20px;
+  padding-left: 20px;
+  background: #28604d;
+  color: #fff;
+}
+
+.submit-ticket-modal .MuiDialogActions-root .ticket-modal-submit:hover {
+  background: #1f4d3d;
+  box-shadow: none;
+}
+
+.submit-ticket-modal .Mui-focusVisible,
+.submit-ticket-modal :focus-visible {
+  outline: 2px solid #28604d;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .submit-ticket-modal .MuiDialogTitle-root {
+    padding: 18px 18px 16px;
+  }
+
+  .submit-ticket-modal .MuiDialogTitle-root .MuiTypography-h6 {
+    font-size: 20px;
+  }
+
+  .submit-ticket-modal .MuiDialogContent-root {
+    padding: 18px;
+  }
+
+  .submit-ticket-modal .MuiDialogActions-root {
+    padding: 14px 18px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submit-ticket-modal .ticket-form-field .MuiOutlinedInput-root {
+    transition: none;
+  }
+}

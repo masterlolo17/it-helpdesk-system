@@ -1,0 +1,256 @@
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background-color: #f5f4ef;
+  background-image: linear-gradient(rgba(245, 244, 239, 0.68), rgba(245, 244, 239, 0.68)), url('/images/ithelpdesk.jpg');
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.login-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+  width: min(1100px, 100%);
+  min-height: min(660px, calc(100vh - 64px));
+  overflow: hidden;
+  border: 1px solid #dce3dd;
+  border-radius: 20px;
+  background: #fbfaf7;
+  box-shadow: 0 18px 50px rgba(24, 38, 32, 0.08);
+}
+
+.login-brand-panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  padding: clamp(36px, 5vw, 64px);
+  background: #142e28;
+  color: #fff;
+}
+
+.login-brand-panel::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 46, 40, 0.08) 35%, rgba(20, 46, 40, 0.5));
+  content: '';
+}
+
+.login-brand-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.login-brand-lockup,
+.login-mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-brand-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5f4ef;
+}
+
+.login-brand-icon .MuiSvgIcon-root {
+  font-size: 24px;
+}
+
+.login-brand-panel .login-brand-name {
+  color: #f5f4ef;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.login-brand-message {
+  max-width: 450px;
+  margin-top: clamp(64px, 10vh, 112px);
+}
+
+.login-brand-panel .login-brand-title {
+  max-width: 420px;
+  margin: 0;
+  color: #f5f4ef;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.login-brand-panel .login-brand-title span {
+  color: #a5cfb6;
+}
+
+.login-brand-panel .login-brand-description {
+  max-width: 340px;
+  margin: 16px 0 0;
+  color: #b9ccc3;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.login-illustration {
+  display: flex;
+  width: min(100%, 370px);
+  margin: auto auto 0;
+  padding-top: 40px;
+  color: rgba(222, 234, 224, 0.77);
+}
+
+.login-illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: rgba(245, 244, 239, 0.035);
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.login-illustration svg path:nth-of-type(n + 4),
+.login-illustration svg circle {
+  fill: none;
+}
+
+.login-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(36px, 6vw, 80px);
+  background: #fbfaf7;
+}
+
+.login-form-content {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+.login-mobile-brand {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .login-page {
+    padding: 24px;
+  }
+
+  .login-shell {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    min-height: min(700px, calc(100vh - 48px));
+  }
+
+  .login-brand-panel {
+    padding: 38px;
+  }
+
+  .login-brand-message {
+    margin-top: clamp(56px, 9vh, 88px);
+  }
+
+  .login-form-panel {
+    padding: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .login-page {
+    align-items: stretch;
+    padding: 0;
+    background-color: #fbfaf7;
+    background-image: none;
+    background-attachment: scroll;
+  }
+
+  .login-shell {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .login-brand-panel {
+    display: none;
+  }
+
+  .login-form-panel {
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: max(32px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom));
+  }
+
+  .login-mobile-brand {
+    display: flex;
+    margin-bottom: clamp(64px, 12vh, 104px);
+    color: #182620;
+  }
+
+  .login-mobile-brand .login-brand-icon {
+    width: 38px;
+    height: 38px;
+    border-color: #dce3dd;
+    background: #edf1ec;
+    color: #28604d;
+  }
+
+  .login-form-content {
+    flex: 1;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 360px) {
+  .login-form-panel {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-page *,
+  .login-page *::before,
+  .login-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+}
+
