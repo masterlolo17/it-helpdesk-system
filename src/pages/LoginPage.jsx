@@ -7,17 +7,17 @@ import LoginForm from '../components/auth/LoginForm';
 import ForceChangePasswordForm from '../components/auth/ForceChangePasswordForm';
 import './LoginPage.css';
 
-const LoginPage = ({ portal = 'user' }) => {
+const LoginPage = () => {
   const { user, login, changePassword, authError } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'info' });
 
   // Handle Login submission with role-based routing feedback
-  const handleLoginSubmit = async (username, password, portalValue) => {
+  const handleLoginSubmit = async (username, password) => {
     setLoading(true);
     try {
-      const loggedUser = await login(username, password, portalValue || portal);
+      const loggedUser = await login(username, password);
       const mustChange = Boolean(loggedUser && (loggedUser.mustChangePassword || loggedUser.must_change_password));
       if (mustChange) {
         setSnackbar({
@@ -136,7 +136,6 @@ const LoginPage = ({ portal = 'user' }) => {
               />
             ) : (
               <LoginForm
-                portal={portal}
                 onLogin={handleLoginSubmit}
                 loading={loading}
                 error={authError}

@@ -2,7 +2,7 @@ import React from 'react';
 import LoginPage from './LoginPage';
 
 const EmployeeLoginPage = () => {
-  return <LoginPage portal="user" />;
+  return <LoginPage />;
 };
 
 export default EmployeeLoginPage;

@@ -2,219 +2,250 @@
 
 ## Project overview
 
-The IT Help Desk Ticketing System is a web-based internal IT support and ticket management application. Employees can report technical issues, technicians can manage and resolve support requests, and administrators can manage accounts and monitor system operations.
+The IT Help Desk Ticketing System is an internal technical support application for a school's authorized personnel. End Users can report technical concerns, and the school's IT department can receive, organize, assign, monitor, and resolve those requests.
 
-The application brings support requests, ticket communication, status and resolution tracking, notifications, and administrative oversight into one system.
+The system supports:
 
-## Key features
+- Hardware problems
+- Software issues
+- Network and Wi-Fi connectivity
+- Printer and peripheral problems
+- Other IT-related technical concerns
+
+This system is for technical support requests only. It is not a general school complaint system, an academic concern system, or a tool for enrollment, grading, or student information management.
+
+## System features
 
 ### End User
 
-- Sign in to an employee account.
-- Submit support tickets with a category, issue summary, and description.
-- Attach supported files to a ticket.
-- View and track personal tickets and their statuses.
-- Exchange public replies with the assigned technician.
+- Submit IT support tickets and select a technical issue category.
+- Provide an issue summary and description.
+- Upload supported attachments to a ticket.
+- Monitor personal ticket statuses and communicate with technicians through public replies.
 - Receive in-app notifications.
-- Reopen a resolved ticket when the issue has not been fixed, with a reason.
+- Reopen a resolved or closed ticket when the issue remains unresolved, with a reason.
 
 ### Technician
 
-- View the ticket queue and assigned work.
-- Triage and prioritize requests, assign tickets, and return eligible tickets to the queue.
-- Update ticket status and monitor urgent tickets.
-- Add internal troubleshooting notes and public replies to requesters.
+- View incoming tickets and tickets assigned to them.
+- Take tickets from the queue and manage assigned work.
+- Set ticket priorities and update ticket statuses.
+- Add internal troubleshooting notes and communicate with requesters through public replies.
 - Upload proof-of-resolution images.
-- Search and filter tickets, and receive in-app notifications.
+- Search and filter tickets.
 
 ### Administrator
 
 - Create and manage user accounts, activate or deactivate accounts, and reset temporary passwords.
-- Monitor tickets and view ticket reports. Ticket monitoring is read-only for administrators.
-- Export ticket reports as CSV or open the browser print dialog, which can print or save a report as PDF.
-- Review system and audit logs.
-- Review overdue unassigned tickets and send reminders to technicians.
+- Monitor tickets through read-only access.
+- View reports and export ticket reports as CSV or use the browser print dialog to print or save them as PDF.
+- Review audit logs.
+- Review overdue unassigned tickets and initiate reminders to active technicians.
 
 ### System automation
 
-- Automatically close resolved tickets after a configurable number of days.
-- Use a configurable overdue threshold when administrators review and send ticket reminders. Reminder sending is administrator-triggered, not a scheduled automatic job.
-- Send supported email notifications when SMTP is enabled.
+- Automatically close resolved tickets after a configurable period.
+- Provide in-app notifications for supported ticket events.
+- Send supported email notifications when SMTP is enabled and configured.
+- Use configurable thresholds for overdue tickets. Administrators initiate reminder sending; it is not a scheduled automatic job.
 
 ## Technology stack
 
-**Frontend:** React 19, Vite 8, Material UI, Emotion, CSS, and locally hosted Manrope typography.
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React 19, Vite 8, Material UI, Emotion, CSS, and locally hosted Manrope typography |
+| Backend | Node.js, Express 5, MySQL2, JSON Web Token, bcrypt, Multer, Nodemailer, and dotenv |
+| Database | MySQL-compatible database supported by the existing MySQL2 connection |
 
-**Backend:** Node.js, Express 5, MySQL2, JSON Web Token, bcrypt, Multer, Nodemailer, and dotenv.
-
-**Database:** MySQL.
-
-The dependency manifests and lock files in the frontend and backend directories are the source of the exact package versions.
+XAMPP is the recommended local database environment for the school's handover. The dependency manifests and lock files in the frontend and backend directories contain the package version details.
 
 ## System architecture
 
 ```text
-React frontend  →  Express REST API  →  MySQL database
+React frontend  ->  Express REST API  ->  MySQL database
 ```
 
-- The React frontend provides the user interface and role-specific views.
-- The Express backend handles authentication, authorization, request validation, ticket operations, notifications, and database access.
-- MySQL stores application records.
-- Uploaded files are stored locally by the backend attachment routes in `helpdesk-backend/uploads/`. This runtime directory is excluded from version control.
-- Nodemailer uses SMTP for supported email delivery when it is enabled and configured.
+- **React frontend:** Displays the user interface and role-specific views. It sends API requests to the backend.
+- **Express backend:** Handles authentication, role-based authorization, request validation, ticket operations, notifications, and database access.
+- **MySQL database:** Stores application records. The database schema must be compatible with the tables and columns used by the backend.
 
 ## Project structure
 
 ```text
 .
-├── .env.example
-├── package.json
-├── package-lock.json
-├── vite.config.js
-├── public/
-│   ├── fonts/
-│   └── images/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   ├── services/
-│   ├── context/
-│   ├── theme/
-│   ├── constants/
-│   └── utils/
-└── helpdesk-backend/
-    ├── .env.example
-    ├── package.json
-    ├── package-lock.json
-    ├── server.js
-    ├── seed.js
-    ├── config/
-    ├── middleware/
-    ├── routes/
-    └── utils/
+|-- .env.example
+|-- package.json
+|-- package-lock.json
+|-- vite.config.js
+|-- public/
+|   |-- fonts/
+|   `-- images/
+|-- database/
+|   `-- it_helpdesk.sql
+|-- src/
+|   |-- components/
+|   |-- pages/
+|   |-- services/
+|   |-- context/
+|   |-- theme/
+|   |-- constants/
+|   `-- utils/
+`-- helpdesk-backend/
+    |-- .env.example
+    |-- package.json
+    |-- package-lock.json
+    |-- server.js
+    |-- seed.js
+    |-- config/
+    |-- middleware/
+    |-- routes/
+    `-- utils/
 ```
 
-The local `.env` files, uploaded attachments, ticket exports, proof images, and application logs are not repository contents.
+The actual `.env` files, uploaded attachments, real ticket exports, and private logs are local/runtime data, not files to publish with the repository. The repository includes `database/it_helpdesk.sql`, a verified schema-only export with the six table definitions required by the application: `users`, `tickets`, `attachments`, `comments`, `notifications`, and `audit_logs`. It contains table structures only; it does not contain actual user accounts, tickets, comments, notifications, audit records, or password hashes. Create the initial administrator separately using `helpdesk-backend/seed.js` after the schema and backend configuration are ready.
 
 ## Prerequisites
 
+- A Windows computer.
 - Git.
-- Node.js 22.12 or later. The installed Vite version supports Node.js `^20.19.0` or `>=22.12.0`; Node.js 22.12+ is recommended.
-- npm.
-- MySQL Server and a configured MySQL database containing the tables required by the application.
-- SMTP credentials only if email notifications are needed.
+- Node.js 22.12 or later and npm. The current Vite version supports Node.js `^20.19.0` or `>=22.12.0`; Node.js 22.12+ is recommended.
+- XAMPP and a compatible MySQL/MariaDB database.
+- SMTP credentials, if email notifications are required.
 
-XAMPP is not required; the backend connects to a standard MySQL server using the configured host and credentials.
+XAMPP provides the local database service and phpMyAdmin interface. Start Apache to access phpMyAdmin from a local browser. The Node.js backend connects directly to the database; Apache is not used for that database connection.
 
 ## Installation
 
-Clone the repository using its actual GitHub URL. Replace the placeholder below with that URL and use the resulting repository directory name:
+Complete the setup in this order: start XAMPP MySQL, create an empty database, import the schema, configure the backend `.env`, install dependencies, create the initial administrator, then start the backend and frontend.
+
+### 1. Clone the repository
+
+Replace the URL and directory placeholder with the school's repository URL and the directory created by Git:
 
 ```powershell
 git clone <YOUR_GITHUB_REPOSITORY_URL>
 cd <repository-directory>
-npm ci
-cd helpdesk-backend
-npm ci
 ```
 
-Both the root frontend and `helpdesk-backend/` have `package.json` and lock files. `npm ci` installs the dependencies recorded in each lock file.
+### 2. Start XAMPP MySQL and create an empty database
 
-## Environment configuration
+1. Open the XAMPP Control Panel and start **MySQL**. Start **Apache** as well so phpMyAdmin is available.
+2. Open `http://localhost/phpmyadmin` in a browser.
+3. Select **New** in the left panel (or open the **Databases** tab).
+4. Enter a database name chosen by the school administrator and create the database. Do not create tables manually; the import step creates them.
 
-Create the backend environment file from its sanitized template. Run this from the backend directory:
+### 3. Import the schema
+
+1. In phpMyAdmin, select the newly created empty database in the left panel.
+2. Open its **Import** tab.
+3. Choose the project file `database/it_helpdesk.sql` from the repository on the computer.
+4. Keep the detected SQL format and click **Import** (or **Go**, depending on the phpMyAdmin version).
+5. Confirm that phpMyAdmin reports a successful import and that these six tables appear: `users`, `tickets`, `attachments`, `comments`, `notifications`, and `audit_logs`.
+
+The SQL file contains table structures only, including the schema definitions, indexes, and foreign key relationships. It contains no actual user accounts, tickets, comments, notifications, audit records, or password hashes. It does not create an administrator account.
+
+### 4. Configure the backend `.env`
+
+Create the backend `.env` file from the example. Run this from the backend directory:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Set values for your own development environment. Do not commit `.env` or place credentials in frontend variables.
+Edit `helpdesk-backend/.env` and set `DB_HOST`, `DB_USER`, and `DB_PASSWORD` to match the local MySQL/MariaDB configuration. Set `DB_NAME` to the exact database name created in phpMyAdmin. The backend connects to the database named by `DB_NAME`; it does not create the database. Set a unique `JWT_SECRET`, and configure the initial administrator variables before running the seed script. Do not publish actual credentials or passwords.
 
 | Group | Variables | Purpose |
 | --- | --- | --- |
-| Server | `PORT`, `APP_URL` | Backend listening port and application URL included in supported notification messages. The backend defaults to port `5000`. |
-| Database | `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | MySQL connection settings. |
-| Authentication | `JWT_SECRET` | Secret used to sign and verify authentication tokens. Supply a unique, strong value. |
-| Initial administrator | `INITIAL_ADMIN_NAME`, `INITIAL_ADMIN_USERNAME`, `INITIAL_ADMIN_EMPLOYEE_ID`, `INITIAL_ADMIN_PASSWORD` | Values used only by `seed.js` when creating the initial administrator in a fresh database. |
-| Email | `MAIL_ENABLED`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_SECURE`, `MAIL_USER`, `MAIL_PASS`, `MAIL_FROM` | SMTP transport and sender configuration. Set `MAIL_ENABLED=false` to disable email delivery. |
-| Ticket timing | `UNASSIGN_LIMIT_HOURS`, `REMIND_AFTER_HOURS`, `AUTO_CLOSE_AFTER_DAYS` | Unassignment window, overdue reminder threshold, and resolved-ticket auto-close period. Defaults in the current code are 24 hours, 24 hours, and 3 days respectively. |
+| Server | `PORT`, `APP_URL` | Backend port and application URL used in supported notifications. The backend defaults to port `5000`. |
+| Database | `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | Host, username, password, and database name for the MySQL2 connection. |
+| Authentication | `JWT_SECRET` | Secret used to sign authentication tokens. Set a unique, strong value. |
+| Initial administrator | `INITIAL_ADMIN_NAME`, `INITIAL_ADMIN_USERNAME`, `INITIAL_ADMIN_EMPLOYEE_ID`, `INITIAL_ADMIN_PASSWORD` | Values used by `seed.js` when creating an initial administrator. |
+| Email | `MAIL_ENABLED`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_SECURE`, `MAIL_USER`, `MAIL_PASS`, `MAIL_FROM` | Optional SMTP delivery settings. Email is disabled unless enabled and configured. |
+| Ticket timing | `UNASSIGN_LIMIT_HOURS`, `REMIND_AFTER_HOURS`, `AUTO_CLOSE_AFTER_DAYS` | Ticket unassignment window, overdue reminder threshold, and resolved-ticket auto-close period. The current defaults are 24 hours, 24 hours, and 3 days. |
 
-The frontend uses relative `/api` requests by default. Vite proxies these requests to `http://localhost:5000`. The optional `VITE_API_BASE_URL` variable can point the frontend at a different **public API URL**; it is embedded in the client build and must never contain a secret.
+The root `.env.example` is for optional frontend API configuration. By default, the frontend uses relative `/api` requests and Vite proxies them to `http://localhost:5000`. `VITE_API_BASE_URL` can override the API URL; frontend variables are embedded in client code and must never contain secrets.
 
-## Database setup
+### 5. Install dependencies
 
-No database schema or migration files are included in this repository. Before running the application, configure a MySQL database with a schema compatible with the tables and columns used by the backend. The `seed.js` script creates an administrator record in an already configured database; it does not create the database or its tables.
-
-## Initial administrator setup
-
-This step is needed only for a fresh installation that has no administrator account. First configure the database and all four `INITIAL_ADMIN_*` values in the ignored backend `.env`. Then, from `helpdesk-backend/`, run:
+From the project root, install frontend dependencies:
 
 ```powershell
+npm ci
+```
+
+Then install backend dependencies:
+
+```powershell
+cd helpdesk-backend
+npm ci
+cd ..
+```
+
+Use `npm ci` for both applications because each directory has a dependency lock file.
+
+### 6. Create the initial administrator
+
+The initial administrator account is created separately by the existing `helpdesk-backend/seed.js` script. In `helpdesk-backend/.env`, set all four required values: `INITIAL_ADMIN_NAME`, `INITIAL_ADMIN_USERNAME`, `INITIAL_ADMIN_EMPLOYEE_ID`, and `INITIAL_ADMIN_PASSWORD`. Run this only for a fresh installation that needs an initial administrator. From the project root, run:
+
+```powershell
+cd helpdesk-backend
 node seed.js
 ```
 
-The script validates the required values before hashing the password or inserting the administrator. Do not run it unnecessarily against a database that already has the intended administrator; it is an insert-only bootstrap script and does not update an existing account. No default login credentials are published here.
+The script validates that the four values are non-empty, hashes the password, and inserts an administrator record into the database selected by `DB_NAME`. It does not create the database or its tables. Do not run it unnecessarily against a database that already has the intended administrator. No actual account credentials are published in this README.
 
-## Running the application
+### 7. Start the backend and frontend
 
-Use two PowerShell terminal sessions.
+Open two PowerShell terminal sessions.
 
-**Terminal 1 — backend**, starting from the project root:
+### Backend
+
+In the first terminal, from the project root:
 
 ```powershell
 cd helpdesk-backend
 node server.js
 ```
 
-The default backend URL is `http://localhost:5000`. The root endpoint displays a message confirming that the Help Desk API is running.
+The default backend URL is `http://localhost:5000`.
 
-**Terminal 2 — frontend**, starting from the project root:
+### Frontend
+
+In the second terminal, from the project root:
 
 ```powershell
 npm run dev
 ```
 
-The default frontend URL is `http://localhost:5173`.
-
-- Employee login: `http://localhost:5173/login`
-- Staff login: `http://localhost:5173/staff/login`
-
-Administrators and technicians use the staff login page. After login, the application routes them to the dashboard for their assigned role.
+The development frontend is available at `http://localhost:5173`. The current source uses one shared login page at `http://localhost:5173/login` for End Users, Technicians, and Administrators. The account's database-assigned role determines the dashboard after authentication. The legacy `/staff/login` path redirects to `/login`.
 
 ## Local network access
 
-The Vite development configuration uses `host: true` and proxies `/api` requests to the backend on the host computer. Other devices on the same local network may open the frontend using the host computer’s LAN IP address and port `5173`, provided the network and firewall already permit the connection. Keep the database server private; do not expose it directly to other devices.
+The Vite configuration uses `host: true` and proxies `/api` requests to the backend on the host computer. Other devices on the same local network may access the frontend using the host computer's LAN IP address and port `5173`, provided the firewall and network permit the connection. Do not expose the database directly to other devices.
 
-The Vite development server is intended for development or controlled local testing, not as a hardened production deployment.
-
-## Frontend build
-
-From the project root:
-
-```powershell
-npm run build
-npm run preview
-```
-
-`npm run build` generates the frontend build in `dist/`. `npm run preview` serves that build for local inspection. Vite preview is not a production hosting solution.
+The Vite development server is intended for development and controlled local testing, not as a hardened production deployment.
 
 ## Security and privacy
 
-- User passwords are hashed with bcrypt before storage. Authentication uses signed JWTs, and backend middleware checks the account’s current active status and role against the database.
-- Role-protected backend routes restrict account management, reports, reminders, and ticket operations. Administrator ticket access is read-only.
-- Public replies and internal technician notes are stored separately; internal notes are not returned to end users.
-- Attachment routes check ticket access and role permissions for upload, proof upload, download, and deletion.
-- Administrative and ticket activity is recorded through the audit logging utility.
+- Passwords are hashed with bcrypt before storage. Authentication uses signed JWTs, and backend middleware enforces account activity and role-based access restrictions.
+- Accounts can be activated or deactivated by an Administrator.
+- Attachment endpoints require authentication and check access to the related ticket and the requested action. Attachments are stored locally in `helpdesk-backend/uploads/`.
+- Public replies and internal Technician notes are stored separately. Internal notes are not returned to End Users.
+- The application records authentication and ticket activity in audit logs.
 - SMTP email is disabled unless `MAIL_ENABLED=true` and the required settings are configured.
-- Environment files, uploaded files, local ticket exports, proof images, logs, and sensitive maintenance utilities are excluded from Git. The sanitized `.env.example` files contain placeholders only.
+- Keep actual `.env` files, credentials, uploaded attachments, real ticket exports, and private logs out of the public repository. The example environment files contain placeholders, not deployment credentials.
 
-These controls describe the current implementation and are not a claim that the application has undergone a security assessment or is ready for public production deployment.
+These are descriptions of implemented controls, not a claim that the application is fully secure or certified as compliant with the Data Privacy Act.
+
+## School handover and maintenance
+
+After receiving the project, the school's IT personnel are responsible for configuring the local database, managing user accounts, maintaining the frontend and backend, keeping database backups, protecting environment credentials, and managing uploaded attachments. They should also monitor audit logs and review or update the application when needed.
 
 ## Known limitations
 
-- A compatible MySQL schema is required, but this repository does not include schema or migration files.
+- The application requires a compatible database schema. The included `database/it_helpdesk.sql` provides the current six-table schema; no migration files are present in the repository.
 - Email delivery requires valid SMTP configuration.
-- Uploads are stored locally and are not included in the repository; the application does not configure remote object storage.
-- The repository contains a development server configuration, not a production deployment setup.
-- Reminder thresholds are configurable, but reminder sending is initiated by an administrator rather than run as a scheduled job.
-- The backend package's `test` script is a placeholder, not an implemented test suite.
+- Attachments are stored locally and need to be included in the school's backup and maintenance plan.
+- The repository has no production deployment configuration.
+- Ticket reminders are administrator-triggered, not scheduled automatically.
+- The backend `test` script is a placeholder; it is not an implemented test suite.

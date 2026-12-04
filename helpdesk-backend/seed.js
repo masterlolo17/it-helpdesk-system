@@ -1,5 +1,6 @@
 const bcrypt = require('bcrypt');
 const db = require('./config/db');
+const { getPasswordError } = require('./utils/passwordPolicy');
 
 async function createAdmin() {
     const initialAdminName = process.env.INITIAL_ADMIN_NAME;
@@ -14,6 +15,11 @@ async function createAdmin() {
     ];
     if (!requiredSeedValues.every((value) => typeof value === 'string' && value.trim().length > 0)) {
         console.error('Cannot create the initial administrator: set all INITIAL_ADMIN_* variables in the backend .env file.');
+        process.exit(1);
+    }
+    const passwordError = getPasswordError(plainPassword);
+    if (passwordError) {
+        console.error(`Cannot create the initial administrator: INITIAL_ADMIN_PASSWORD does not meet the requirements. ${passwordError}`);
         process.exit(1);
     }
     const hashedPassword = await bcrypt.hash(plainPassword, 10);

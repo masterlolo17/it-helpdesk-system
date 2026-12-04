@@ -3,8 +3,7 @@ import { ThemeProvider, CssBaseline, Box } from '@mui/material';
 import theme from './theme/theme';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { RouterProvider, useRouter } from './context/RouterContext';
-import EmployeeLoginPage from './pages/EmployeeLoginPage';
-import StaffLoginPage from './pages/StaffLoginPage';
+import LoginPage from './pages/LoginPage';
 import EndUserDashboardPage from './pages/EndUserDashboardPage';
 import TechnicianDashboardPage from './pages/TechnicianDashboardPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
@@ -26,6 +25,10 @@ const MainContent = () => {
   const isRoot = normalizedPath === '/';
   const isEmployeeLogin = normalizedPath === '/login';
   const isStaffLogin = normalizedPath === '/staff/login' || normalizedPath === '/login/staff/login';
+
+  useEffect(() => {
+    if (isStaffLogin) navigate('/login', { replace: true });
+  }, [isStaffLogin, navigate]);
 
   const isStaffRoute =
     normalizedPath === '/staff' ||
@@ -55,11 +58,12 @@ const MainContent = () => {
     if (!user) {
       if (isRoot) {
         navigate('/login', { replace: true });
-      } else if (isStaffLogin || isEmployeeLogin) {
-        // Correct login pages, stay here
+      } else if (isStaffLogin) {
+        navigate('/login', { replace: true });
+      } else if (isEmployeeLogin) {
+        // Shared login page
       } else if (isStaffRoute) {
-        // Any admin or technician route goes to /staff/login
-        navigate('/staff/login', { replace: true });
+        navigate('/login', { replace: true });
       } else {
         // Any end user route (or unknown route) goes to /login
         navigate('/login', { replace: true });
@@ -70,14 +74,8 @@ const MainContent = () => {
     // 2. Authenticated user requiring forced password change
     const mustChangePassword = Boolean(user.mustChangePassword || user.must_change_password);
     if (mustChangePassword) {
-      if (user.role === 'admin' || user.role === 'technician') {
-        if (normalizedPath !== '/staff/login') {
-          navigate('/staff/login', { replace: true });
-        }
-      } else {
-        if (normalizedPath !== '/login') {
-          navigate('/login', { replace: true });
-        }
+      if (normalizedPath !== '/login') {
+        navigate('/login', { replace: true });
       }
       return;
     }
@@ -132,18 +130,12 @@ const MainContent = () => {
   // Force Change Password View
   const mustChangePassword = Boolean(user && (user.mustChangePassword || user.must_change_password));
   if (mustChangePassword) {
-    if (user.role === 'admin' || user.role === 'technician') {
-      return <StaffLoginPage />;
-    }
-    return <EmployeeLoginPage />;
+    return <LoginPage />;
   }
 
   // Unauthenticated View
   if (!user) {
-    if (isStaffLogin || isStaffRoute) {
-      return <StaffLoginPage />;
-    }
-    return <EmployeeLoginPage />;
+    return <LoginPage />;
   }
 
   // Role-based Dashboard Views

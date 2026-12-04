@@ -5,9 +5,9 @@ const db = require('../config/db');
 const verifyToken = require('../middleware/authMiddleware');
 const requireAdmin = require('../middleware/requireAdmin');
 const { logAction } = require('../utils/auditLogger');
+const { getPasswordError } = require('../utils/passwordPolicy');
 
 const VALID_ROLES = ['end_user', 'technician', 'admin'];
-const MIN_PASSWORD_LENGTH = 8;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Returns the cleaned email (trimmed, lowercase), or null if it is not valid
@@ -93,9 +93,8 @@ router.post('/', verifyToken, requireAdmin, async (req, res) => {
         return res.status(400).json({ message: 'Invalid role specified.' });
     }
 
-    if (temporary_password.length < MIN_PASSWORD_LENGTH) {
-        return res.status(400).json({ message: `Temporary password must be at least ${MIN_PASSWORD_LENGTH} characters.` });
-    }
+    const passwordError = getPasswordError(temporary_password);
+    if (passwordError) return res.status(400).json({ message: `Temporary ${passwordError[0].toLowerCase()}${passwordError.slice(1)}` });
 
     try {
         const hashedPassword = await bcrypt.hash(temporary_password, 10);
@@ -206,9 +205,11 @@ router.post('/:id/reset-password', verifyToken, requireAdmin, async (req, res) =
     const targetId = Number(req.params.id);
     const { temporary_password } = req.body;
 
-    if (typeof temporary_password !== 'string' || temporary_password.length < MIN_PASSWORD_LENGTH) {
-        return res.status(400).json({ message: `Temporary password must be at least ${MIN_PASSWORD_LENGTH} characters.` });
+    if (typeof temporary_password !== 'string') {
+        return res.status(400).json({ message: 'Temporary password is required.' });
     }
+    const passwordError = getPasswordError(temporary_password);
+    if (passwordError) return res.status(400).json({ message: `Temporary ${passwordError[0].toLowerCase()}${passwordError.slice(1)}` });
 
     if (targetId === req.user.id) {
         return res.status(400).json({ message: 'You cannot reset your own password here.' });

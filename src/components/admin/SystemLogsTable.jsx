@@ -110,7 +110,7 @@ const SystemLogsTable = ({
       >
         {loading ? (
           <Box sx={{ py: 6 }}>
-            <LoadingState message="Loading system logs..." minHeight={180} />
+            <LoadingState message="Loading audit trail logs..." minHeight={180} />
           </Box>
         ) : (
           <Table sx={{ minWidth: 860 }}>

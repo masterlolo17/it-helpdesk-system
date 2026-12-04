@@ -24,7 +24,7 @@ import ConfirmationDialog from '../components/common/ConfirmationDialog';
 import Button from '../components/common/Button';
 import './AdminDashboardPage.css';
 
-const TABS = ['Overview', 'Tickets', 'Reports', 'Manage Users', 'System Logs'];
+const TABS = ['Overview', 'Tickets', 'Reports', 'Manage Users', 'Audit Trail Logs'];
 const NAV_ICONS = [DashboardOutlined, ConfirmationNumberOutlined, AssessmentOutlined, PeopleAltOutlined, ReceiptLongOutlined];
 
 const AdminDashboardPage = () => {
@@ -38,7 +38,7 @@ const AdminDashboardPage = () => {
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // System Logs tab dedicated state
+  // Audit Trail Logs tab dedicated state
   const [systemLogs, setSystemLogs] = useState([]);
   const [systemLogsTotal, setSystemLogsTotal] = useState(0);
   const [systemLogsPage, setSystemLogsPage] = useState(0);
@@ -104,7 +104,7 @@ const AdminDashboardPage = () => {
     return () => clearTimeout(handler);
   }, [systemLogsSearchInput]);
 
-  // Fetch paginated audit logs for System Logs tab
+  // Fetch paginated audit logs for Audit Trail Logs tab
   const fetchSystemLogs = async () => {
     setSystemLogsLoading(true);
     setSystemLogsError('');
@@ -261,7 +261,7 @@ const AdminDashboardPage = () => {
       </Box>
 
       <Box className="admin-main">
-        <AdminAccountHeader user={user} onLogout={() => logout('/staff/login')} />
+        <AdminAccountHeader user={user} onLogout={() => logout('/login')} />
         <Box component="main" className="admin-workspace">
         {/* Admin Section Header */}
         <Box className="admin-page-heading">
@@ -270,7 +270,7 @@ const AdminDashboardPage = () => {
               System Administration
             </Typography>
             <Typography className="admin-page-description">
-              Manage user accounts, monitor ticket activity, and review system logs.
+              Manage user accounts, monitor ticket activity, and review audit trail logs.
             </Typography>
           </Box>
         </Box>
@@ -362,7 +362,7 @@ const AdminDashboardPage = () => {
               <Box>
                 <Box sx={{ mb: 3 }}>
                   <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary', mb: 0.5 }}>
-                    System Activity Logs
+                    Audit Trail Logs
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
                     Read-only audit trail of system actions, authentication events, and ticket modifications.

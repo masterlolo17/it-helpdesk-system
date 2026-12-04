@@ -3,6 +3,7 @@ import { Stack, MenuItem, Typography, Alert } from '@mui/material';
 import Modal from '../common/Modal';
 import Input from '../common/Input';
 import Button from '../common/Button';
+import { getPasswordError, PASSWORD_HELPER_TEXT } from '../../utils/passwordPolicy';
 
 const ROLE_OPTIONS = [
   { value: 'end_user', label: 'End User' },
@@ -41,6 +42,10 @@ const CreateUserModal = ({ open, onClose, onSubmit, submitting = false, serverEr
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
+    if (name === 'temp_password') {
+      setErrors((prev) => ({ ...prev, temp_password: value ? getPasswordError(value) : 'Temporary password is required.' }));
+      return;
+    }
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
@@ -56,8 +61,11 @@ const CreateUserModal = ({ open, onClose, onSubmit, submitting = false, serverEr
       newErrors.email = 'Please enter a valid email address.';
     }
     if (!form.username.trim()) newErrors.username = 'Username is required';
-    if (!form.temp_password || form.temp_password.length < 8)
-      newErrors.temp_password = 'Temporary password must be at least 8 characters';
+    if (!form.temp_password) newErrors.temp_password = 'Temporary password is required.';
+    else {
+      const passwordError = getPasswordError(form.temp_password);
+      if (passwordError) newErrors.temp_password = passwordError;
+    }
     if (!form.role) newErrors.role = 'Role is required';
     return newErrors;
   };
@@ -83,7 +91,7 @@ const CreateUserModal = ({ open, onClose, onSubmit, submitting = false, serverEr
       <Button variant="outlined" color="inherit" onClick={handleClose} disabled={submitting}>
         Cancel
       </Button>
-      <Button variant="contained" color="primary" onClick={handleSubmit} loading={submitting}>
+      <Button variant="contained" color="primary" onClick={handleSubmit} loading={submitting} disabled={Boolean(getPasswordError(form.temp_password)) || !form.temp_password}>
         Create Account
       </Button>
     </>
@@ -164,11 +172,11 @@ const CreateUserModal = ({ open, onClose, onSubmit, submitting = false, serverEr
           label="Temporary Password"
           isPassword
           required
-          placeholder="Minimum 8 characters"
+          placeholder="Enter a strong temporary password"
           value={form.temp_password}
           onChange={handleChange}
           error={Boolean(errors.temp_password)}
-          helperText={errors.temp_password || 'User must change this on first login'}
+          helperText={errors.temp_password || `${PASSWORD_HELPER_TEXT} User must change this on first login.`}
         />
 
         <Input

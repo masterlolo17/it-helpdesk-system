@@ -4,24 +4,15 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const db = require('../config/db');
 const { logAction } = require('../utils/auditLogger');
+const { getPasswordError } = require('../utils/passwordPolicy');
 
 const INACTIVE_MESSAGE = 'Your account is inactive. Please contact your Administrator.';
 
-// Two separate login pages: employees (End Users) and IT staff (Technician, Admin)
-const PORTAL_ROLES = {
-    user: ['end_user'],
-    staff: ['technician', 'admin'],
-};
-
 router.post('/login', async (req, res) => {
-    const { username, password, portal } = req.body;
+    const { username, password } = req.body;
 
     if (typeof username !== 'string' || typeof password !== 'string' || !username || !password) {
         return res.status(400).json({ message: 'Username and password are required.' });
-    }
-
-    if (typeof portal !== 'string' || !Object.prototype.hasOwnProperty.call(PORTAL_ROLES, portal)) {
-        return res.status(400).json({ message: 'Invalid login page.' });
     }
 
     try {
@@ -50,23 +41,13 @@ router.post('/login', async (req, res) => {
             return res.status(403).json({ message: INACTIVE_MESSAGE });
         }
 
-        // Also checked after the password: the right account on the wrong login page
-        if (!PORTAL_ROLES[portal].includes(user.role)) {
-            logAction(req, 'LOGIN_WRONG_PORTAL', `A ${user.role} account used the ${portal} login page`, actor);
-            return res.status(403).json({
-                message: portal === 'staff'
-                    ? 'This login page is for IT staff. Employees must use the employee login page.'
-                    : 'This account must sign in on the IT staff login page.',
-            });
-        }
-
         const token = jwt.sign(
             { id: user.id, role: user.role, username: user.username },
             process.env.JWT_SECRET,
             { expiresIn: '8h' }
         );
 
-        logAction(req, 'LOGIN', `Signed in (${portal === 'staff' ? 'staff' : 'employee'} login)`, actor);
+        logAction(req, 'LOGIN', 'Signed in', actor);
 
         res.json({
             token,
@@ -97,9 +78,8 @@ router.post('/change-password', async (req, res) => {
         return res.status(400).json({ message: 'All fields are required.' });
     }
 
-    if (newPassword.length < 8) {
-        return res.status(400).json({ message: 'New password must be at least 8 characters.' });
-    }
+    const passwordError = getPasswordError(newPassword);
+    if (passwordError) return res.status(400).json({ message: `New ${passwordError[0].toLowerCase()}${passwordError.slice(1)}` });
 
     try {
         const [rows] = await db.query(

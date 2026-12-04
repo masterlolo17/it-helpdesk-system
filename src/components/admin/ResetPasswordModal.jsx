@@ -3,6 +3,7 @@ import { Stack, Alert, Typography } from '@mui/material';
 import Modal from '../common/Modal';
 import Input from '../common/Input';
 import Button from '../common/Button';
+import { getPasswordError, PASSWORD_HELPER_TEXT } from '../../utils/passwordPolicy';
 
 const ResetPasswordModal = ({
   open,
@@ -27,16 +28,24 @@ const ResetPasswordModal = ({
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
+    const updated = { ...form, [name]: value };
+    setForm(updated);
+    setErrors((prev) => ({
+      ...prev,
+      temporary_password: updated.temporary_password ? getPasswordError(updated.temporary_password) : '',
+      confirm_password: updated.confirm_password
+        ? (updated.temporary_password === updated.confirm_password ? '' : 'Passwords do not match.')
+        : ''
+    }));
   };
 
   const validate = () => {
     const newErrors = {};
     if (!form.temporary_password) {
       newErrors.temporary_password = 'New temporary password is required.';
-    } else if (form.temporary_password.length < 8) {
-      newErrors.temporary_password = 'Temporary password must be at least 8 characters.';
+    } else {
+      const passwordError = getPasswordError(form.temporary_password);
+      if (passwordError) newErrors.temporary_password = passwordError;
     }
 
     if (!form.confirm_password) {
@@ -62,7 +71,7 @@ const ResetPasswordModal = ({
       <Button variant="outlined" color="inherit" onClick={onClose} disabled={submitting}>
         Cancel
       </Button>
-      <Button variant="contained" color="primary" onClick={handleSubmit} loading={submitting}>
+      <Button variant="contained" color="primary" onClick={handleSubmit} loading={submitting} disabled={Boolean(getPasswordError(form.temporary_password)) || !form.temporary_password || form.temporary_password !== form.confirm_password}>
         Reset Password
       </Button>
     </>
@@ -91,11 +100,11 @@ const ResetPasswordModal = ({
           label="New Temporary Password"
           isPassword
           required
-          placeholder="Minimum 8 characters"
+          placeholder="Enter a strong temporary password"
           value={form.temporary_password}
           onChange={handleChange}
           error={Boolean(errors.temporary_password)}
-          helperText={errors.temporary_password}
+          helperText={errors.temporary_password || PASSWORD_HELPER_TEXT}
         />
 
         <Input

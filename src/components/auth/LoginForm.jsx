@@ -35,7 +35,6 @@ const loginInputSx = {
 };
 
 const LoginForm = ({
-  portal = 'user',
   onLogin,
   loading = false,
   error = ''
@@ -59,7 +58,7 @@ const LoginForm = ({
       return;
     }
 
-    onLogin(form.username.trim(), form.password, portal);
+    onLogin(form.username.trim(), form.password);
   };
 
   const displayError = validationError || error;

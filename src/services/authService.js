@@ -2,20 +2,19 @@ import { api, API_BASE_URL } from './api';
 
 export const authService = {
   /**
-   * Authenticate user with Username + Password + Portal
+   * Authenticate user with username and password
    * POST /api/auth/login
    * @param {string} username 
    * @param {string} password 
-   * @param {string} portal 
    * @returns {Promise<{token: string, user: Object}>}
    */
-  async login(username, password, portal) {
+  async login(username, password) {
     const response = await fetch(`${API_BASE_URL}/auth/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ username, password, portal })
+      body: JSON.stringify({ username, password })
     });
 
     const data = await response.json();

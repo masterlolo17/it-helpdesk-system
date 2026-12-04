@@ -63,24 +63,19 @@ export const AuthProvider = ({ children }) => {
     restoreSession();
 
     const unsubscribe = api.onSessionExpired((message, expiredUser) => {
-      const role = expiredUser?.role;
       setUser(null);
       setToken(null);
       setAuthError(message);
-      if (role === 'admin' || role === 'technician') {
-        navigate('/staff/login');
-      } else {
-        navigate('/login');
-      }
+      navigate('/login');
     });
 
     return unsubscribe;
   }, [navigate]);
 
-  const login = async (username, password, portal) => {
+  const login = async (username, password) => {
     setAuthError('');
     try {
-      const result = await authService.login(username, password, portal);
+      const result = await authService.login(username, password);
       setUser(result.user);
       setToken(result.token);
       return result.user;
@@ -104,15 +99,12 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = async (targetPath) => {
-    const currentRole = user?.role;
     await authService.logout();
     setUser(null);
     setToken(null);
     setAuthError('');
     if (targetPath) {
       navigate(targetPath);
-    } else if (currentRole === 'admin' || currentRole === 'technician') {
-      navigate('/staff/login');
     } else {
       navigate('/login');
     }

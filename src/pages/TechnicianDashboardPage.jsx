@@ -244,7 +244,7 @@ const TechnicianDashboardPage = () => {
 
   return (
     <Box className="technician-page" sx={{ minHeight: '100vh', pb: 8 }}>
-      <Navbar user={user} onLogout={() => logout('/staff/login')} onOpenTicket={handleOpenTicket} showBrandIcon />
+      <Navbar user={user} onLogout={() => logout('/login')} onOpenTicket={handleOpenTicket} showBrandIcon />
 
       <Container maxWidth="xl" sx={{ mt: 4, px: { xs: 2, sm: 3, md: 4 } }}>
         {/* Header Title */}

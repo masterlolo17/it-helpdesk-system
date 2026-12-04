@@ -9,6 +9,7 @@ import {
 } from '@mui/material';
 import Input from '../common/Input';
 import Button from '../common/Button';
+import { getPasswordError, PASSWORD_HELPER_TEXT } from '../../utils/passwordPolicy';
 
 const ForceChangePasswordForm = ({ onPasswordChange, loading = false, error = '' }) => {
   const [form, setForm] = useState({
@@ -22,8 +23,9 @@ const ForceChangePasswordForm = ({ onPasswordChange, loading = false, error = ''
     const errors = { ...fieldErrors };
 
     if (name === 'newPassword') {
-      if (value && value.length < 8) {
-        errors.newPassword = 'Password must be at least 8 characters';
+      const passwordError = value ? getPasswordError(value) : '';
+      if (passwordError) {
+        errors.newPassword = passwordError;
       } else {
         delete errors.newPassword;
       }
@@ -63,7 +65,8 @@ const ForceChangePasswordForm = ({ onPasswordChange, loading = false, error = ''
 
   const isValid =
     form.currentPassword.trim() !== '' &&
-    form.newPassword.length >= 8 &&
+    !getPasswordError(form.newPassword) &&
+    form.newPassword !== '' &&
     form.newPassword === form.confirmPassword &&
     Object.keys(fieldErrors).length === 0;
 
@@ -129,7 +132,7 @@ const ForceChangePasswordForm = ({ onPasswordChange, loading = false, error = ''
             value={form.newPassword}
             onChange={handleChange}
             error={Boolean(fieldErrors.newPassword)}
-            helperText={fieldErrors.newPassword || 'Minimum 8 characters'}
+            helperText={fieldErrors.newPassword || PASSWORD_HELPER_TEXT}
             required
           />
 
